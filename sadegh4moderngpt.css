@@ -1,0 +1,634 @@
+/* =============================
+   1. وارد کردن فونت Vazirmatn
+   ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ==========================================
+   2. ریست کردن استایل پیش‌فرض مرورگر
+   ========================================== */
+* {
+    margin: 0;             /* حذف فاصله پیش‌فرض */
+    padding: 0;            /* حذف پدینگ پیش‌فرض */
+    box-sizing: border-box;/* باکس‌بندی شامل پدینگ و بورد می‌شود */
+}
+
+/* ==========================================
+   3. نوار ناوبری اصلی (navbar)
+   مربوط به تگ <nav class="navbar">
+   ========================================== */
+.navbar {
+    position: fixed;       /* ثابت در بالای صفحه */
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95),
+                                rgba(30, 41, 59, 0.95)); /* گرادیان شیشه‌ای */
+    backdrop-filter: blur(15px); /* تار کردن پشت‌زمینه */
+    border-bottom: 2px solid rgba(251, 191, 36, 0.3); /* خط زیرین طلایی */
+    z-index: 1000;         /* بالاتر از بقیه محتوا */
+    height: 70px;          /* ارتفاع نوار */
+    display: flex;         /* جهت چینش افقی عناصر */
+    align-items: center;   /* وسط‌چین عمودی */
+    justify-content: space-between; /* فاصله مساوی بین منو و منوی همبرگر */
+    padding: 0 2rem;       /* فاصله داخلی چپ و راست */
+}
+
+/* ==========================================
+   4. لینک‌های منوی اصلی (سمت راست نوار)
+   مربوط به ul.nav-links و li a
+   ========================================== */
+.nav-links {
+    display: flex;         /* چینش افقی */
+    gap: 2rem;             /* فاصله بین لینک‌ها */
+    list-style: none;      /* حذف بولت لیست */
+}
+.nav-links li a {
+    color: white;          /* رنگ متن سفید */
+    text-decoration: none; /* حذف زیرخط */
+    font-weight: 500;      /* ضخامت مناسب */
+    padding: 0.5rem 1rem;  /* فاصله داخلی */
+    border-radius: 0.5rem; /* گوشه‌های گرد */
+    transition: all 0.3s ease; /* انتقال انیمیشنی */
+    position: relative;    /* برای افکت‌ها */
+}
+.nav-links li a:hover {
+    background: rgba(251, 191, 36, 0.2); /* پس‌زمینه زرد روشن */
+    color: #fbbf24;        /* رنگ متن زرد */
+    transform: translateY(-2px); /* حرکت کمی به بالا */
+}
+
+/* ==========================================
+   5. دکمه منوی همبرگری (سمت چپ نوار)
+   مربوط به button.menu-toggle
+   ========================================== */
+.menu-toggle {
+    background: linear-gradient(45deg, #fbbf24, #f59e0b); /* گرادیان طلایی */
+    border: none;
+    color: #000;
+    width: 45px;
+    height: 45px;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+.menu-toggle:hover {
+    transform: scale(1.05);  /* بزرگ‌تر شدن کمی */
+    box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4); /* سایه زیبا */
+}
+
+/* ==========================================
+   6. منوی کناری (sidebar)
+   مربوط به div.sidebar و کلاس active
+   ========================================== */
+.sidebar {
+    position: fixed;       /* ثابت در صفحه */
+    top: 0;
+    left: -350px;          /* مخفی شده خارج از صفحه */
+    width: 350px;
+    height: 100vh;         /* تمام ارتفاع صفحه */
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98),
+                                rgba(30, 41, 59, 0.98)); /* گرادیان */
+    backdrop-filter: blur(20px); /* تاری بیشتر */
+    border-right: 2px solid rgba(251, 191, 36, 0.3); /* خط جداکننده */
+    z-index: 1001;
+    transition: left 0.4s ease;
+    overflow-y: auto;      /* اسکرول داخلی */
+    padding: 2rem 0;
+}
+.sidebar.active {
+    left: 0;               /* نمایش منو */
+}
+
+/* هدر داخل منوی کناری */
+.sidebar-header {
+    padding: 0 2rem 2rem;  /* فاصله داخلی */
+    border-bottom: 1px solid rgba(251, 191, 36, 0.2); /* خط زیرین */
+    margin-bottom: 2rem;
+}
+.sidebar-title {
+    color: #fbbf24;        /* رنگ طلایی */
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* لیست لینک‌های منوی کناری */
+.sidebar-menu {
+    list-style: none;
+    padding: 0 1rem;
+}
+.sidebar-menu li {
+    margin-bottom: 0.5rem;
+}
+.sidebar-menu li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-right: 3px solid transparent; /* خط پنهان */
+}
+.sidebar-menu li a:hover {
+    background: rgba(251, 191, 36, 0.1);
+    border-right-color: #fbbf24; /* تغییر رنگ خط */
+    color: #fbbf24;
+    transform: translateX(5px); /* حرکت به راست */
+}
+
+/* دکمه بستن منوی کناری */
+.sidebar-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(239, 68, 68, 0.2); /* پس‌زمینه قرمز نرم */
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+.sidebar-close:hover {
+    background: rgba(239, 68, 68, 0.3);
+    transform: scale(1.1);
+}
+
+/* پوشش تار پشت منوی کناری */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* نیمه‌شفاف سیاه */
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================
+   7. ریسپانسیو موبایل (پیش از body)
+   ========================================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 1rem;    /* کاهش پدینگ */
+    }
+    .nav-links {
+        gap: 1rem;          /* کم کردن فاصله لینک‌ها */
+    }
+    .nav-links li a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;  /* کوچک‌تر کردن فونت */
+    }
+    .sidebar {
+        width: 300px;       /* باریک‌تر کردن سایدبار */
+        left: -300px;
+    }
+}
+
+/* ==========================================
+   8. تنظیمات عمومی بدنه و کانتینر
+   مربوط به body و .container
+   ========================================== */
+body {
+    padding-top: 70px;     /* فاصله برای زیر navbar */
+    font-family: 'Vazirmatn', Arial, sans-serif; /* فونت فارسی */
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); /* گرادیان کلی */
+    min-height: 100vh;     /* حداقل ارتفاع صفحه */
+    color: white;          /* رنگ متن پیش‌فرض */
+    line-height: 1.6;      /* ارتفاع خط مناسب */
+}
+.container {
+    max-width: 1200px;     /* حداکثر عرض محتوا */
+    margin: 0 auto;        /* مرکز چین افقی */
+    padding: 0 1.5rem;     /* فاصله داخلی */
+}
+
+/* ادامه در پیام بعد برای بخش‌های Hero، Alerts، Missiles، Operations و Footer ... */
+/* ==========================================
+   9. بخش قهرمان (Hero Section)
+   مربوط به section.hero-bg، .hero-overlay، .hero-content، .main-title
+   ========================================== */
+.hero-bg {
+    /* تصویر پس‌زمینه تیره‌شده با گرادیان */
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), url('https://i.postimg.cc/1X1cQKYG/leader.jpg');
+    background-size: cover;        /* پوشش کامل کانتینر */
+    background-position: center;   /* قرارگیری مرکز عکس */
+    background-attachment: fixed;  /* ثابت ماندن تصویر هنگام اسکرول */
+    min-height: 100vh;             /* حداقل ارتفاع برابر با ارتفاع صفحه */
+    display: flex;                 /* مرکزچین محتوا */
+    align-items: center;           /* وسط‌چین عمودی */
+    justify-content: center;       /* وسط‌چین افقی */
+    position: relative;            /* برای قرارگیری overlay */
+}
+.hero-overlay {
+    /* لایه نیمه‌شفاف روی Hero برای خوانایی بهتر متن */
+    position: absolute;
+    inset: 0;                      /* تمام جهات را پوشش دهد */
+    background: linear-gradient(to bottom, transparent,
+                                rgba(15, 23, 42, 0.5), #0f172a);
+}
+.hero-content {
+    /* محتوای متنی روی Hero */
+    position: relative;
+    z-index: 10;                   /* بالاتر از overlay */
+    text-align: center;            /* تراز وسط */
+    animation: fadeInUp 0.8s ease-out; /* انیمیشن ورود */
+}
+.main-title {
+    /* تیتر بزرگ Hero */
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+    -webkit-background-clip: text; /* استفاده از گرادیان به عنوان متن */
+    -webkit-text-fill-color: transparent;
+    animation: pulse 3s cubic-bezier(0.4,0,0.6,1) infinite; /* پالس مداوم */
+}
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;       /* اندازه کوچک‌تر در موبایل */
+    }
+}
+.glass-effect {
+    /* جعبه نیمه‌شفاف پشت متن‌ها */
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 64rem;             /* حداکثر عرض */
+    margin: 0 auto;               /* مرکزچین */
+}
+.hero-text {
+    /* پاراگراف اصلی Hero */
+    font-size: 1.35rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+.hero-text-secondary {
+    /* پاراگراف ثانویه Hero (فارسی) */
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #d1d5db;                /* رنگ خاکستری روشن */
+}
+.highlight {
+    /* تاکید روی کلمات مهم */
+    color: #fbbf24;                /* رنگ زرد */
+    font-weight: 700;
+}
+
+/* ==========================================
+   10. بخش هشدارها (Alert Section)
+   مربوط به .section.bg-gradient-1, .alert-title, .grid-3, .alert-card
+   ========================================== */
+.section.bg-gradient-1 {
+    /* گرادیان پس‌زمینه هشدار */
+    background: linear-gradient(to bottom, #0f172a, #1e293b);
+}
+.alert-title {
+    /* تیتر بزرگ هشدار */
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ef4444;
+    margin-bottom: 2rem;
+    text-align: center;
+    animation: pulse 2s infinite; /* پالس برای جلب توجه */
+}
+.grid-3 {
+    /* شبکه ۳ ستونه کارت‌ها */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap: 2rem;
+}
+.alert-card {
+    /* کارت هشدار */
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border-right: 4px solid #ef4444; /* نوار قرمز سمت راست */
+}
+.alert-card h3 {
+    /* تیتر زیر کارت */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f87171;
+    margin-bottom: 1rem;
+}
+.alert-card p {
+    /* متن داخل کارت هشدار */
+    color: #d1d5db;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   11. بخش موشک‌ها (Missiles Section)
+   مربوط به .section.bg-gradient-2, .section-title, .missiles-container
+   ========================================== */
+.section.bg-gradient-2 {
+    /* پس‌زمینه تیره */
+    background: #1e293b;
+}
+.section-title {
+    /* تیتر بخش موشک‌ها */
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+.section-subtitle {
+    /* زیرتیتر دو زبانه */
+    font-size: 1.25rem;
+    color: #d1d5db;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.missiles-container {
+    /* محدود کننده کانتینر موشک‌ها */
+    max-width: 32rem;
+    margin: 0 auto;
+}
+.missile-item {
+    /* کارت هر موشک */
+    background: linear-gradient(45deg, rgba(239,68,68,0.1),
+                                rgba(220,38,38,0.1));
+    border-left: 4px solid #ef4444;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+.missile-item:hover {
+    /* افکت حرکت کارت موشک */
+    background: linear-gradient(45deg, rgba(239,68,68,0.2),
+                                rgba(220,38,38,0.2));
+    transform: translateX(-5px);
+}
+.missile-item h3 {
+    /* نام موشک */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f87171;
+}
+.missile-footer {
+    /* بخش توضیح پایان موشک‌ها */
+    text-align: center;
+    margin-top: 2rem;
+}
+.missile-footer p {
+    /* متن پایان */
+    font-size: 1.125rem;
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+/* ==========================================
+   12. بخش عملیات‌ها (Operations Section)
+   مربوط به .section.bg-gradient-3, .operations-container, .operation-card
+   ========================================== */
+.section.bg-gradient-3 {
+    /* گرادیان تیره پس‌زمینه عملیات */
+    background: linear-gradient(to bottom, #1e293b, #0f172a);
+}
+.operations-container {
+    /* چینش ستونی کارت‌ها */
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+.operation-card {
+    /* کارت عملیات */
+    background: linear-gradient(135deg, rgba(30,41,59,0.9),
+                                rgba(51,65,85,0.9));
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+.operation-card:hover {
+    /* افکت هاور کارت عملیات */
+    transform: translateY(-5px);
+    border-color: rgba(251,191,36,0.6);
+    box-shadow: 0 20px 40px rgba(251,191,36,0.2);
+}
+.operation-title {
+    /* تیتر هر کارت عملیات */
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+.operation-text {
+    /* متن توضیح عملیات */
+    color: #d1d5db;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+.operation-link {
+    /* لینک بازگشت به ابتدای کارت */
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    background: #fbbf24;
+    color: #000;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+.operation-link:hover {
+    /* افکت تغییر رنگ لینک عملیات */
+    background: #f59e0b;
+}
+.section-divider {
+    /* جداکننده بین بخش‌ها */
+    background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+    height: 2px;
+    margin: 3rem 0;
+}
+
+/* ==========================================
+   13. عملیات نهایی (Final Operation)
+   مربوط به .final-operation, .final-title, .final-subtitle
+   ========================================== */
+.final-operation {
+    /* کارت ویژه عملیات ۴ با مرز قرمز */
+    border: 2px solid #ef4444;
+}
+.final-title {
+    /* تیتر بزرگ */
+    font-size: 3rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.final-title .red-text {
+    /* بخش قرمز تیتر */
+    color: #ef4444;
+}
+.final-title .gradient-text {
+    /* بخش گرادیانی تیتر */
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.final-subtitle {
+    /* زیرتیتر */
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    color: #f87171;
+    margin-bottom: 2rem;
+}
+.arabic-text {
+    /* متن عربی با انیمیشن */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fbbf24;
+    text-align: center;
+    animation: pulse 3s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+
+/* ==========================================
+   14. فوتر سایت (Footer)
+   مربوط به .footer, .sepah-logo, .footer-text
+   ========================================== */
+.footer {
+    /* پس‌زمینه تیره فوتر */
+    padding: 4rem 0;
+    background: #0f172a;
+    text-align: center;
+}
+
+.footer-ashuori-d{
+    background: #0f172a;
+    text-align: center;
+}
+
+.sepah-logo {
+    /* لوگوی سپاه */
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 20px rgba(251,191,36,0.5));
+    transition: all 0.3s ease;
+    margin: 0 auto;
+}
+.sepah-logo:hover {
+    /* افکت هاور لوگو */
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 30px rgba(251,191,36,0.8));
+}
+.footer-text {
+    /* متن پایین فوتر */
+    color: #9ca3af;
+    margin-top: 1.5rem;
+}
+
+.ashuori-footer {
+    /* متن پایین فوتر آشوری */
+    color: #9ca3af;
+    background-color: #080b15;
+    padding: 0.7rem;
+    border-top: #080b15 0.6rem solid;
+    border-top-left-radius: 2.0rem;   /* گوشه بالا سمت چپ */
+    border-top-right-radius: 2.0rem;  /* گوشه بالا سمت راست */
+font-size: 12px;
+
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+/*لینک بیوگرافی بر روی اسم*/
+.ashuori-footer-link{
+    text-decoration: none;
+    color: #9ca3af;
+}
+
+/* ==========================================
+   15. دکمه اسکرول به بالا
+   مربوط به .scroll-to-top
+   ========================================== */
+.scroll-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(45deg, #fbbf24, #f59e0b);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+}
+.scroll-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(251,191,36,0.4);
+}
+.scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================
+   16. انیمیشن‌ها (Keyframes)
+   مربوط به @keyframes fadeInUp و pulse
+   ========================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes pulse {
+    0%,100% { opacity: 1; }
+    50%     { opacity: 0.7; }
+}
+
+/* ==========================================
+   17. تنظیمات واکنش‌گرا (Media Queries کلی)
+   مربوط به موبایل و تبلت
+   ========================================== */
+@media (max-width: 768px) {
+    /* لینک‌های ناوبری */
+    .nav-links { gap: 1rem; }
+    .nav-links li a { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    /* منوی کناری */
+    .sidebar { width: 300px; left: -300px; }
+    /* اندازه تیترها */
+    .main-title, .section-title, .alert-title,
+    .operation-title, .final-title {
+        font-size: 2rem;
+    }
+    .final-subtitle { font-size: 1.5rem; }
+}

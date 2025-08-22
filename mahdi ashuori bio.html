@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارتباط با سید مهدی آشوری</title>
+    <style>
+        /* وارد کردن فونت فارسی زیبا */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --body-before-dondoni: min(80vh,80vw);
+
+        }
+        /* تنظیمات کلی صفحه */
+        * {
+            margin: 0; /* حذف حاشیه پیش‌فرض */
+            padding: 0; /* حذف فاصله داخلی پیش‌فرض */
+            box-sizing: border-box; /* محاسبه اندازه شامل border و padding */
+        }
+
+        /* استایل کل بدنه صفحه */
+        body {
+            font-family: 'Vazirmatn', sans-serif; /* تنظیم فونت فارسی */
+            min-height: 100vh; /* حداقل ارتفاع صفحه برابر ارتفاع نمایشگر */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* گرادینت زیبا از آبی به بنفش */
+            display: flex; /* نمایش فلکسی برای مرکز کردن محتوا */
+            align-items: center; /* مرکز کردن عمودی */
+            justify-content: center; /* مرکز کردن افقی */
+            padding: 20px; /* فاصله داخلی */
+            position: relative; /* موقعیت نسبی برای المان‌های زیرین */
+            overflow: hidden; /* مخفی کردن محتوای اضافی */
+            transform: scale(0.85) /*کوچکتر شدن محتوا از دور تا دور به اندازه 15درصد*/
+        }
+
+        html, body {
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* افکت پس‌زمینه متحرک */
+        /*body::before {*/
+        /*    content: ''; !* محتوای خالی برای ایجاد المان *!*/
+        /*    position: absolute; !* موقعیت مطلق *!*/
+        /*    top: -50%; !* موقعیت از بالا *!*/
+        /*    left: -50%; !* موقعیت از چپ *!*/
+        /*    width: 200%; !* عرض دو برابر *!*/
+        /*    height: 200%; !* ارتفاع دو برابر *!*/
+        /*    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px); !* نقاط نوری *!*/
+        /*    background-size: 50px 50px; !* اندازه نقاط *!*/
+        /*    animation: float 20s ease-in-out infinite; !* انیمیشن شناور *!*/
+        /*    z-index: 1; !* لایه پشت محتوا *!*/
+        /*}*/
+        body::before {
+            content: '';
+            position: absolute;
+            width: var(--body-before-dondoni);
+            height: var(--body-before-dondoni);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        /* تعریف انیمیشن شناور */
+        @keyframes float {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            /* حالت اولیه و نهایی */
+            33% {
+                transform: rotate(120deg);
+            }
+            /* حالت میانی اول */
+            66% {
+                transform: rotate(240deg);
+            }
+            /* حالت میانی دوم */
+        }
+
+        /* کانتینر اصلی کارت معرفی */
+        .profile-container {
+            background: rgba(255, 255, 255, 0.15); /* پس‌زمینه شفاف سفید */
+            backdrop-filter: blur(10px); /* افکت تاری پس‌زمینه */
+            border-radius: 25px; /* گوشه‌های گرد */
+            padding: 40px; /* فاصله داخلی */
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1); /* سایه نرم */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* حاشیه شفاف */
+            text-align: center; /* متن وسط‌چین */
+            max-width: 500px; /* حداکثر عرض */
+            width: 100%; /* عرض کامل */
+            position: relative; /* موقعیت نسبی */
+            z-index: 2; /* لایه روی پس‌زمینه */
+            transition: transform 0.3s ease; /* انیمیشن تغییر شکل */
+        }
+
+        /* افکت هاور روی کارت */
+        .profile-container:hover {
+            transform: translateY(-10px); /* حرکت به بالا هنگام هاور */
+        }
+
+        /* کانتینر عکس پروفایل */
+        .profile-image {
+            width: 150px; /* عرض عکس */
+            height: 150px; /* ارتفاع عکس */
+            border-radius: 50%; /* شکل دایره‌ای */
+            margin: 0 auto 30px; /* مرکز کردن و فاصله پایین */
+            border: 5px solid rgba(255, 255, 255, 0.2); /* حاشیه شفاف */
+            overflow: hidden; /* مخفی کردن قسمت‌های اضافی */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* سایه عکس */
+            transition: transform 0.3s ease; /* انیمیشن تغییر شکل */
+            background: linear-gradient(45deg, #667eea, #764ba2); /* گرادینت پس‌زمینه */
+            display: flex; /* نمایش فلکسی */
+            align-items: center; /* مرکز کردن عمودی */
+            justify-content: center; /* مرکز کردن افقی */
+        }
+
+        /* افکت هاور روی عکس */
+        .profile-image:hover {
+            transform: scale(1.1); /* بزرگ کردن هنگام هاور */
+        }
+
+        /* استایل عکس داخل کانتینر */
+        .profile-image img {
+            width: 100%; /* عرض کامل */
+            height: 100%; /* ارتفاع کامل */
+            object-fit: cover; /* تنظیم نسبت تصویر */
+        }
+
+        /* آیکون پیش‌فرض برای عکس */
+        .profile-icon {
+            font-size: 60px; /* اندازه آیکون */
+            color: white; /* رنگ سفید */
+        }
+
+        /* استایل نام */
+        .name {
+            font-size: 2.2rem; /* اندازه فونت بزرگ */
+            font-weight: 700; /* ضخامت فونت */
+            color: white; /* رنگ سفید */
+            margin-bottom: 10px; /* فاصله پایین */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* سایه متن */
+            background-color: rgba(255, 255, 255, 0.27); /*پس زمینه شفاف*/
+            padding: 5px; /*فاصله دور متن تا حاشیه*/
+            border-radius: 12px; /*گردی کادر دور پس زمینه*/
+        }
+
+        /* استایل عنوان شغلی */
+        .title {
+            font-size: 1.3rem; /* اندازه فونت متوسط */
+            font-weight: 400; /* ضخامت عادی */
+            color: rgba(255, 255, 255, 0.9); /* رنگ سفید کمی شفاف */
+            margin-bottom: 25px; /* فاصله پایین */
+            line-height: 1.6; /* فاصله خطوط */
+        }
+
+        /* کانتینر اطلاعات تماس */
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1); /* پس‌زمینه شفاف */
+            border-radius: 15px; /* گوشه‌های گرد */
+            padding: 25px; /* فاصله داخلی */
+            margin-top: 20px; /* فاصله بالا */
+            border: 1px solid rgba(255, 255, 255, 0.15); /* حاشیه شفاف */
+        }
+
+        /* استایل هر آیتم تماس */
+        .contact-item {
+            display: flex; /* نمایش فلکسی */
+            align-items: center; /* تراز عمودی */
+            justify-content: flex-start; /* تراز افقی از شروع */
+            margin-bottom: 15px; /* فاصله پایین */
+            padding: 10px; /* فاصله داخلی */
+            border-radius: 10px; /* گوشه‌های گرد */
+            transition: background 0.3s ease; /* انیمیشن تغییر پس‌زمینه */
+            text-align: right; /* متن راست‌چین */
+        }
+
+        /* افکت هاور روی آیتم تماس */
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1); /* پس‌زمینه روشن‌تر هنگام هاور */
+        }
+
+        /* آخرین آیتم بدون فاصله پایین */
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* استایل آیکون‌های تماس */
+        .contact-icon {
+            font-size: 1.2rem; /* اندازه آیکون */
+            margin-left: 12px; /* فاصله چپ */
+            color: #FFD700; /* رنگ طلایی */
+            min-width: 25px; /* حداقل عرض */
+        }
+
+        /* استایل متن تماس */
+        .contact-text {
+            color: rgba(255, 255, 255, 0.95); /* رنگ سفید کمی شفاف */
+            font-size: 0.95rem; /* اندازه فونت کوچک */
+            line-height: 1.5; /* فاصله خطوط */
+            flex: 1; /* گسترش در فضای باقی‌مانده */
+        }
+
+        /* استایل لینک‌ها */
+        .contact-text a {
+            color: #FFD700; /* رنگ طلایی */
+            text-decoration: none; /* حذف خط زیر */
+            transition: color 0.3s ease; /* انیمیشن تغییر رنگ */
+        }
+
+        /* افکت هاور روی لینک‌ها */
+        .contact-text a:hover {
+            color: #FFF; /* رنگ سفید هنگام هاور */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); /* سایه نوری */
+        }
+
+        /* تنظیمات ریسپانسیو برای موبایل */
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 25px; /* فاصله داخلی کمتر */
+                margin: 10px; /* حاشیه */
+            }
+
+            .name {
+                font-size: 1.8rem; /* اندازه فونت کوچک‌تر */
+            }
+
+            .title {
+                font-size: 1.1rem; /* اندازه فونت کوچک‌تر */
+            }
+
+            .profile-image {
+                width: 120px; /* عرض کمتر */
+                height: 120px; /* ارتفاع کمتر */
+            }
+
+            .profile-icon {
+                font-size: 50px; /* آیکون کوچک‌تر */
+            }
+        }
+
+        .alert {
+            display: inline-block;
+            color: red;
+            background-color: rgba(255, 255, 255, 0.36);
+            padding: 5px;
+            margin-top: 8px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+<body>
+<!-- کانتینر اصلی پروفایل -->
+<div class="profile-container">
+    <!-- بخش عکس پروفایل -->
+    <div class="profile-image">
+        <!-- عکس واقعی شما -->
+        <img src="https://i.postimg.cc/RCDmTLYS/mahdi2.png" alt="سید مهدی آشوری">
+    </div>
+
+    <!-- نام و عنوان -->
+    <h1 class="name">سید مهدی آشوری</h1>
+    <p class="title">18 ساله <br>دانشجوی رشته مهندسی کامپیوتر <br> دانشگاه آزاد واحد مبارکه اصفهان<br>
+        کارآموز طراحی سایت (HTML, CSS, JavaScript)
+        <!--    <br><span class="alert"> هشدار بنده دوست دختر دارم اسمشم مبیناست.</span></p>-->
+
+        <!-- اطلاعات تماس -->
+    <div class="contact-info">
+        <!-- ایمیل -->
+        <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div class="contact-text">
+                <strong>ایمیل:</strong><br>
+                <a href="mailto:mahdiashuori1@gmail.com">mahdiashuori1@gmail.com</a>
+            </div>
+        </div>
+
+        <!-- اینستاگرام -->
+        <div class="contact-item">
+            <span class="contact-icon">📷</span>
+            <div class="contact-text">
+                <strong>اینستاگرام:</strong><br>
+                <a href="https://instagram.com/ashuori.mahdi" target="_blank">@ashuori.mahdi</a>
+            </div>
+        </div>
+
+        <!-- تلگرام و ایتا -->
+        <div class="contact-item">
+            <span class="contact-icon">💬</span>
+            <div class="contact-text">
+                <strong>تلگرام و ایتا:</strong><br>
+                <a href="https://t.me/mahdiashuori" target="_blank">@mahdiashuori</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script>(function () {
+    function c() {
+        var b = a.contentDocument || a.contentWindow.document;
+        if (b) {
+            var d = b.createElement('script');
+            d.innerHTML = "window.__CF$cv$params={r:'961a3374d2371dcf',t:'MTc1MjkyNzkyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName('head')[0].appendChild(d)
+        }
+    }
+
+    if (document.body) {
+        var a = document.createElement('iframe');
+        a.height = 1;
+        a.width = 1;
+        a.style.position = 'absolute';
+        a.style.top = 0;
+        a.style.left = 0;
+        a.style.border = 'none';
+        a.style.visibility = 'hidden';
+        document.body.appendChild(a);
+        if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else {
+            var e = document.onreadystatechange || function () {
+            };
+            document.onreadystatechange = function (b) {
+                e(b);
+                'loading' !== document.readyState && (document.onreadystatechange = e, c())
+            }
+        }
+    }
+})();</script>
+</body>
+</html>

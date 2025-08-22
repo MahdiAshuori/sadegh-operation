@@ -1,0 +1,133 @@
+/* تنظیم فونت و استایل کلی برای تمام صفحه */
+* {
+    margin: 0; /* حذف حاشیه پیش‌فرض از همه عناصر */
+    padding: 0; /* حذف فاصله داخلی پیش‌فرض از همه عناصر */
+    box-sizing: border-box; /* محاسبه اندازه عناصر شامل حاشیه و فاصله داخلی */
+}
+
+/* استایل کلی برای بدنه صفحه */
+body {
+    font-family: 'Tahoma', 'Arial', sans-serif; /* تنظیم فونت اصلی صفحه */
+    background: linear-gradient(135deg,rgba(34, 193, 195, 1) 15%, rgba(9, 9, 121, 1) 50%, rgba(34, 193, 195, 1) 85%); /* پس‌زمینه گرادیان زیبا */
+    min-height: 100vh; /* حداقل ارتفاع صفحه برابر با ارتفاع نمایشگر */
+    padding: 40px; /* فاصله داخلی در اطراف محتوا */
+    box-shadow: 0 0 70px 10px rgba(183, 0, 253, 0.7) inset; /*سایه دور صفحه*/
+}
+
+/* کانتینر اصلی که محتوا را در بر می‌گیرد */
+.main-container {
+    max-width: 1400px; /* حداکثر عرض کانتینر */
+    margin: 30px; /* فاصله دادن دور تا دور */
+    margin-left: 10%;
+    margin-right: 10%;
+    background: #ffffff; /* پس‌زمینه سفید */
+    border-radius: 30px; /* گوشه‌های گرد */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); /* سایه زیبا در اطراف کانتینر */
+    overflow: hidden; /* مخفی کردن محتوای اضافی */
+    /*transform: scale(0.80); !* یعنی 20٪ کوچک‌تر *!*/
+    /*transform-origin: top center; !* نقطه شروع تغییر اندازه *!*/
+}
+
+/* کانتینر محتوا که شامل تصویر و متن است */
+.content-wrapper {
+    display: flex; /* استفاده از فلکس‌باکس برای چیدمان */
+    min-height: 600px; /* حداقل ارتفاع محتوا */
+}
+
+/* بخش تصویر در سمت چپ */
+.image-section {
+    flex: 0 0 40%; /* عرض ثابت ۴۰ درصد برای بخش تصویر */
+    flex-direction: column; /* ✅ این خط جهت چیدمان را عمودی می‌کند */
+
+    background: linear-gradient(135deg,rgba(166, 166, 166, 1) 40%, rgba(255, 243, 223, 1) 80%); /* پس‌زمینه گرادیان زیبا */
+    display: flex; /* استفاده از فلکس‌باکس */
+    align-items: center; /* وسط‌چین کردن عمودی */
+    justify-content: center; /* وسط‌چین کردن افقی */
+    padding: 20px; /* فاصله داخلی */
+}
+
+/* استایل تصویر */
+.image-section img {
+    max-width: 100%; /* حداکثر عرض برابر با عرض والد */
+    max-height: 100%; /* حداکثر ارتفاع برابر با ارتفاع والد */
+    object-fit: contain; /* حفظ نسبت تصویر */
+    border-radius: 15px; /* گوشه‌های گرد برای تصویر */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* سایه زیبا برای تصویر */
+    margin-bottom: 25px;
+}
+
+/* بخش متن در سمت راست */
+.text-section {
+    flex: 1; /* استفاده از فضای باقی‌مانده */
+    padding: 40px; /* فاصله داخلی */
+    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%); /* پس‌زمینه گرادیان رنگی */
+    color: white; /* رنگ متن سفید */
+    overflow-y: auto; /* اسکرول عمودی در صورت نیاز */
+    line-height: 2em; /*فاصله بین خطوط */
+    font-size: 17px; /*سایز کلمات*/
+}
+
+/* استایل عنوان اصلی */
+.title {
+    font-size: 28px; /* اندازه فونت */
+    font-weight: bold; /* ضخامت فونت */
+    margin-bottom: 25px; /* فاصله پایین */
+    text-align: center; /* وسط‌چین کردن متن */
+    color: #fff; /* رنگ سفید */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* سایه متن */
+    border: 3px solid rgba(255,255,255,0.1); /* خط دور عنوان */
+    padding: 10px; /* فاصله داخلی  */
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;order
+}
+
+/* استایل پاراگراف‌های متن */
+.content p {
+    line-height: 1.8; /* فاصله بین خطوط */
+    margin-bottom: 15px; /* فاصله پایین هر پاراگراف */
+    text-align: justify; /* تراز کردن متن */
+    font-size: 16px; /* اندازه فونت */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2); /* سایه ملایم برای متن */
+}
+
+/* استایل واکنش‌گرا برای صفحه‌نمایش‌های کوچک */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column; /* تغییر جهت به عمودی */
+    }
+
+    .image-section {
+        flex: none; /* حذف فلکس */
+        height: 300px; /* ارتفاع ثابت */
+    }
+
+    .text-section {
+        padding: 20px; /* کاهش فاصله داخلی */
+
+    }
+
+    .title {
+        font-size: 22px; /* کاهش اندازه فونت عنوان */
+    }
+
+    .content p {
+        font-size: 14px; /* کاهش اندازه فونت متن */
+    }
+}
+
+/* انیمیشن ظاهر شدن تدریجی */
+.fade-in {
+    animation: fadeIn 1.5s ease-in; /* انیمیشن محو شدن */
+}
+
+/* تعریف انیمیشن محو شدن */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* شفافیت صفر در ابتدا */
+        transform: translateY(20px); /* جابجایی به پایین */
+    }
+    to {
+        opacity: 1; /* شفافیت کامل در انتها */
+        transform: translateY(0); /* بازگشت به موقعیت اصلی */
+    }
+}
